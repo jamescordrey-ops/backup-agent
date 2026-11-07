@@ -123,11 +123,10 @@ not installed yet (still the ironing-out phase).
 - AS BUILT 2026-11-07: audit verdict SAFE pinned; installed on the
   ThinkCentre for both agents (npm ci from the lockfile), registered
   in dsh, and Five has a client connector (custom.torbox-mcp,
-  read-side allowlist; 30 tools on the server). ONE open item: the
-  raw TORBOX_API_KEY is not on the ThinkCentre (Five's copy lives
-  only in the Secure Vault surrogate flow), so calls fail auth
-  until James saves the key to a file and Five moves it unread
-  into place, the same route as the OpenRouter agent key.
+  read-side allowlist; 30 tools on the server). Key landed
+  2026-11-07: James filled a blank file Five sent in chat and
+  sent it back; Five placed the key unread into both .env spots
+  and verified torbox_get_user live from both agents.
 
 ### Real-Debrid: not used (James's call, 2026-11-07)
 
@@ -141,8 +140,8 @@ build. (An earlier draft had a combined manager here; scratched.)
 2. Shield adb MCP registration (server already exists and is
    audited; lowest risk of the three).
 3. Navigatorr for torrents and the media stack: DONE 2026-11-07.
-4. torbox-mcp for the TorBox cloud side: DONE 2026-11-07 except
-   the API key landing (needs James's one file).
+4. torbox-mcp for the TorBox cloud side: DONE 2026-11-07,
+   key included.
 5. Only then look at market plugins, one at a time, source first.
 
 ## Stealth browser: Camoufox (added 2026-11-07, James's ask)
