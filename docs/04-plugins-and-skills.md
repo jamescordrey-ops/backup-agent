@@ -54,16 +54,45 @@ Same protocol used for the Shield adb MCP (audited, pinned commit).
   MCP integration. Its allowlist (no install, uninstall, reboot,
   push, pull, pairing, screen recording) carries over.
 
-### Torrents
+### Torrents and media stack: Navigatorr (CHOSEN 2026-11-07)
 
-- Sane route is the house stack, not a raw client: qBittorrent in
-  Dana's audiobook stack already sits behind the Gluetun VPN with a
-  kill switch. A skill teaches the agent that stack (Prowlarr for
-  search, qBittorrent API for queueing), or an MCP wrapper does the
-  same as tools.
-- Known weak link: release-picking judgment. The Dana book workflow
-  hand-checks language and edition for this reason; a 9B or Flash
-  driver will make those mistakes without a strict skill.
+James's pick: Navigatorr, chosen for what-if coverage later over a
+smaller qBittorrent-only server. Researched and checked 2026-11-07;
+not installed yet (still the ironing-out phase).
+
+- Navigatorr (github.com/JakeNesler/navigatorr) is an MCP server,
+  a single Go binary (or Docker), stdio transport, config at
+  ~/.config/navigatorr/config.yaml holding service URLs and API keys.
+- It covers the whole *arr family (Sonarr, Radarr, Lidarr, Readarr,
+  Chaptarr, Prowlarr, Profilarr, Bazarr, Seerr), Audiobookshelf,
+  Transmission, qBittorrent, and SABnzbd. Of James's current stack
+  it can drive Prowlarr, qBittorrent, and Audiobookshelf on day one;
+  the rest is dormant what-if coverage.
+- 16 tools. The power tool is `call_api`: it reads each service's
+  OpenAPI spec (fetched from GitHub at startup, then cached) and can
+  make authenticated calls to any endpoint, plus dedicated
+  qBittorrent, Transmission, and SABnzbd tools.
+- Safety defaults line up with the house rules: `allow_destructive`
+  defaults to false, which blocks DELETE calls and torrent-delete
+  actions. Keep it false. The optional HTTP request queue stays off
+  (its `listen` unset) so nothing new listens on the network.
+- The bargain to name plainly: with deletes off it is still full
+  read and write (add, edit, queue) on every configured service.
+  That breadth is why James picked it; the audit pass matters.
+- Setup sketch when James says go: source audit first, pin the
+  commit, build on the PC (Go) or run its Docker image on the
+  ThinkCentre, config pointing at the existing stack services
+  (Prowlarr, qBittorrent behind the Gluetun VPN, Audiobookshelf),
+  register as an MCP integration in dsh's web profile, then test
+  list and add on one harmless torrent before calling it done.
+- Downloads still land through the stack's qBittorrent, so the VPN
+  and kill switch stay in the path. The dsh-market aria2 download
+  plugin (@leisureyu/dsh-smart-dl) is fine for plain files but must
+  NOT be used for torrents: it would download outside the VPN.
+- Known weak link stays: release-picking judgment. The Dana book
+  workflow hand-checks language and edition for this reason; a 9B
+  or Flash driver will make those mistakes without a strict skill
+  on top.
 
 ### Linux and PC control
 
@@ -77,5 +106,6 @@ Same protocol used for the Shield adb MCP (audited, pinned commit).
    JS bundle. Ghidra-on-PC is a separate later decision.
 2. Shield adb MCP registration (server already exists and is
    audited; lowest risk of the three).
-3. Torrent skill against the existing VPN stack.
+3. Navigatorr for torrents and the media stack (chosen 2026-11-07;
+   audit, pin, configure against the existing VPN stack).
 4. Only then look at market plugins, one at a time, source first.
