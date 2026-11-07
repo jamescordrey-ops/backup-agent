@@ -31,14 +31,22 @@ Five's lane, and its instructions tell it to say so.
 
 ## Models (picker in the UI)
 
-1. DeepSeek V4.1 Flash via OpenRouter: default, errands.
-2. DeepSeek V4 Pro via OpenRouter: hard jobs.
-3. Qwen3.5 9B Uncensored via Ollama on James's PC (tailnet relay):
+Prices are per million tokens, in / out, as labeled in the picker.
+
+1. DeepSeek V4.1 Flash via OpenRouter ($0.051 / $0.567): default, errands.
+2. GLM-5.3 via OpenRouter ($0.07 / $1.40): cheap flagship-class workhorse (added 2026-11-07).
+3. DeepSeek V4.1 Flash Uncensored via Venice ($0.33 / $1.32): no refusals, Flash brain.
+4. DeepSeek V4 Pro via OpenRouter ($0.546 / $1.091): hard jobs, debugging.
+5. GPT-6.1 Terra via OpenRouter ($1 / $5): build-and-verify work, reads screenshots (added 2026-11-07).
+6. Abliterated Large Flash via Venice ($1.25 / $2.50): mid uncensored (added 2026-11-07).
+7. GPT-6.1 Sol via OpenRouter ($2 / $10): computer use, driving the PC.
+8. Abliterated Large v2 via Venice ($3 / $5): top uncensored.
+9. Qwen3.5 9B Uncensored via Ollama on James's PC (tailnet relay):
    free, private, no refusals, full tool use. Needs the PC on with
    Ollama up. Slower and weaker; a fallback, not the lead.
 
 OpenRouter gives uncensored hosted models NO tool access (tested
-2026-11-06), which is why the uncensored seat is the local model.
+2026-11-06); the uncensored agent seats are Venice and the local model.
 Cydonia 24B lives in Open WebUI for chat instead, not in this agent.
 
 ## Keys
