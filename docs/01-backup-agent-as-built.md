@@ -33,8 +33,8 @@ Five's lane, and its instructions tell it to say so.
 
 Prices are per million tokens, in / out, as labeled in the picker.
 
-1. DeepSeek V4.1 Flash via OpenRouter ($0.051 / $0.567): default, errands.
-2. GLM-5.3 via OpenRouter ($0.07 / $1.40): cheap flagship-class workhorse (added 2026-11-07).
+1. GLM-5.3 via OpenRouter ($0.07 / $1.40): the default (set 2026-11-07); cheap flagship-class workhorse.
+2. DeepSeek V4.1 Flash via OpenRouter ($0.051 / $0.567): budget errand pick.
 3. DeepSeek V4.1 Flash Uncensored via Venice ($0.33 / $1.32): no refusals, Flash brain.
 4. DeepSeek V4 Pro via OpenRouter ($0.546 / $1.091): hard jobs, debugging.
 5. GPT-6.1 Terra via OpenRouter ($1 / $5): build-and-verify work, reads screenshots (added 2026-11-07).
