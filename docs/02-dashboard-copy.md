@@ -1,4 +1,4 @@
-# Dashboard copy, self-hosted (approved 2026-11-07, building)
+# Dashboard copy, self-hosted (BUILT 2026-11-07)
 
 ## Why
 
@@ -35,3 +35,13 @@ ThinkCentre credentials file and his password manager.
 The handheld could host a second copy of the page later, so the
 dashboard itself survives the ThinkCentre being down. Not part of the
 first build.
+
+## As built (2026-11-07)
+
+- Repo: jamescordrey-ops/home-dashboard (private). Page, server, and
+  systemd unit live there.
+- On the ThinkCentre: /srv/home-dashboard, service home-dashboard,
+  bound to the tailnet address only, port 8890:
+  http://thinkcentre.tail30562a.ts.net:8890/
+- Start button tested end to end: POST start returned the sign-in
+  link and the agent came up; stop returned it to off.

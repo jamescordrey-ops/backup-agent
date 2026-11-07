@@ -1,4 +1,4 @@
-# Start button (approved shape 2026-11-07, building)
+# Start button (BUILT 2026-11-07)
 
 ## Goal
 
