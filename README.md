@@ -7,9 +7,13 @@ for a dashboard copy that does not depend on Muse to open.
 Status as of 2026-11-07:
 
 - Backup agent: BUILT AND TESTED WORKING (2026-11-06). See docs/01.
-- Dashboard copy (self-hosted): idea approved, not built. See docs/02.
-- One-click start button: design stage, talk only. See docs/03.
-- dsh skills and plugins (torrent, REA, adb): ironing out. See docs/04.
+- Dashboard copy (self-hosted): building 2026-11-07 in its own repo
+  (jamescordrey-ops/home-dashboard). See docs/02.
+- One-click start button: approved shape (no password), building
+  with the dashboard. See docs/03.
+- dsh add-ons: Navigatorr and torbox-mcp picked; REA and the Shield
+  adb MCP queued behind them. Real-Debrid scratched (TorBox only).
+  See docs/04.
 
 Hard rules for this repo:
 

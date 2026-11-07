@@ -1,4 +1,4 @@
-# Dashboard copy, self-hosted (idea approved 2026-11-07, not built)
+# Dashboard copy, self-hosted (approved 2026-11-07, building)
 
 ## Why
 
@@ -16,17 +16,19 @@ with neither.
 - Static page, no database, no Muse involvement after the build.
   Status lines refresh only when something updates the file, or the
   page stays links-only and always accurate.
-- The Backup Agent tile on this copy is where the start button
-  (docs/03) would live.
+- The Backup Agent tile on this copy carries the start button
+  (docs/03): one click starts the agent and lands James in its chat,
+  no password, no fiddling.
+- This dashboard gets its own private GitHub repo
+  (jamescordrey-ops/home-dashboard), separate from this one, holding
+  the page and the start service source.
 
-## Open choice: passwords
+## Passwords: none (James's call, 2026-11-07)
 
-The Muse dashboard keeps service passwords server-side behind
-Reveal/Copy buttons. For the copy, James's leaning (and Five's pick)
-is links only: no passwords on the page at all, they stay in the
-ThinkCentre credentials file and his password manager. If Reveal/Copy
-is wanted later, the page grows its own small login and the passwords
-move server-side on the ThinkCentre. Decide before building.
+No password on the dashboard, no fiddling: open the page and you are
+in. It stays tailnet-only, like everything else on that box. Service
+passwords are not on the page either (links only); they stay in the
+ThinkCentre credentials file and his password manager.
 
 ## Fallback copy
 
