@@ -144,3 +144,26 @@ build. (An earlier draft had a combined manager here; scratched.)
 4. torbox-mcp for the TorBox cloud side: DONE 2026-11-07 except
    the API key landing (needs James's one file).
 5. Only then look at market plugins, one at a time, source first.
+
+## Stealth browser: Camoufox (added 2026-11-07, James's ask)
+
+- The pick: Camoufox, a Firefox patched at the engine level (no
+  injected script for pages to spot; 0% headless detection on the
+  standard fingerprint tests). MCP server: mcp-camoufox 0.4.3,
+  pinned. Source audit verdict: install with notes (no telemetry,
+  no shell-outs; browser binary arrives over HTTPS from GitHub
+  with no checksum check, the one accepted gap; a 24h background
+  update check and an unverified cookie-addon download both
+  disabled by config).
+- Runs on James's PC (uv tool run), browser build pinned by the
+  package (152.0.4-beta.28), native headless (the virtual mode
+  needs Xvfb, which the PC lacks). Profiles under
+  /var/home/bazzite/.camoufox-mcp: `five` for Five, `dsh` for the
+  backup agent.
+- Wired into BOTH agents: Five has a client connector
+  (custom.camoufox, upload_file blocked client-side: it reads any
+  local file and uploads it into a page), dsh spawns it over SSH
+  with its own key (verified end to end 2026-11-07: 27 tools,
+  navigation works).
+- The older nodriver stealth browser on the PC keeps its job: it
+  holds the persistent signed-in profile. Camoufox starts clean.
