@@ -79,17 +79,24 @@ not installed yet (still the ironing-out phase).
 - The bargain to name plainly: with deletes off it is still full
   read and write (add, edit, queue) on every configured service.
   That breadth is why James picked it; the audit pass matters.
-- Setup: source audit first, pin the commit, run its Docker image
-  on the ThinkCentre, config pointing at the existing stack services
-  (Prowlarr, qBittorrent behind the Gluetun VPN, Audiobookshelf),
-  register as an MCP integration in dsh's web profile, then test
-  list and add on one harmless torrent before calling it done.
-- Five gets it too (James's ask, 2026-11-07): the same server
-  instance serves Five through a house MCP client connector, the
-  same pattern as the Shield TV client. Five's side is allowlisted
-  to read tools plus add and pause/resume; manage/delete tools stay
-  blocked client-side (allow_destructive is already false
-  server-side as well).
+- AS BUILT 2026-11-07: audit passed with notes (no telemetry, no
+  shell-outs); built from source on the PC at the pinned commit
+  (Docker route not needed), plus a one-line house patch: qBittorrent
+  5.x answers a good login with HTTP 204, upstream only accepted
+  200 + "Ok.", so qbit login always failed on the house qBittorrent
+  5.3. Patch source lives on the PC at ~/build-navigatorr-fix.
+  Installed on the ThinkCentre for both agents (server and altagent
+  copies, configs mode 600), registered in dsh's web profile
+  (dump-config verified), and verified live end to end:
+  list_services ok (Prowlarr 129 endpoints, Audiobookshelf 46),
+  qbit_list_torrents returned the real queue.
+- Five has it too (James's ask, 2026-11-07): a house MCP client
+  connector (custom.navigatorr, the Shield TV client pattern).
+  Five's side is allowlisted to reads plus qbit_add_torrent.
+  Correction to the original sketch: pause/resume live inside
+  qbit_manage_torrent, the same tool that deletes, so that whole
+  tool stays blocked client-side; allow_destructive is false
+  server-side as well.
 - Downloads still land through the stack's qBittorrent, so the VPN
   and kill switch stay in the path. The dsh-market aria2 download
   plugin (@leisureyu/dsh-smart-dl) is fine for plain files but must
@@ -112,8 +119,15 @@ not installed yet (still the ironing-out phase).
   (TORBOX_API_KEY): account and stats, torrents, usenet, and web
   downloads, plus search through TorBox's official search API.
 - Thin wrapper, no downloads of its own; TorBox's cloud does the
-  fetching, same as James's current connector use. Audit and pin
-  before install, like everything else here.
+  fetching, same as James's current connector use.
+- AS BUILT 2026-11-07: audit verdict SAFE pinned; installed on the
+  ThinkCentre for both agents (npm ci from the lockfile), registered
+  in dsh, and Five has a client connector (custom.torbox-mcp,
+  read-side allowlist; 30 tools on the server). ONE open item: the
+  raw TORBOX_API_KEY is not on the ThinkCentre (Five's copy lives
+  only in the Secure Vault surrogate flow), so calls fail auth
+  until James saves the key to a file and Five moves it unread
+  into place, the same route as the OpenRouter agent key.
 
 ### Real-Debrid: not used (James's call, 2026-11-07)
 
@@ -126,7 +140,7 @@ build. (An earlier draft had a combined manager here; scratched.)
    JS bundle. Ghidra-on-PC is a separate later decision.
 2. Shield adb MCP registration (server already exists and is
    audited; lowest risk of the three).
-3. Navigatorr for torrents and the media stack (chosen 2026-11-07;
-   audit, pin, configure against the existing VPN stack).
-4. torbox-mcp for the TorBox cloud side.
+3. Navigatorr for torrents and the media stack: DONE 2026-11-07.
+4. torbox-mcp for the TorBox cloud side: DONE 2026-11-07 except
+   the API key landing (needs James's one file).
 5. Only then look at market plugins, one at a time, source first.
