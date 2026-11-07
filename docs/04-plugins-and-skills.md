@@ -100,6 +100,34 @@ not installed yet (still the ironing-out phase).
   browser, github routes). Nothing new needed; revisit after the
   first three land.
 
+### TorBox: torbox-mcp (ADDED to the lineup 2026-11-07)
+
+- github.com/kenhendricks00/torbox-mcp, at v3.0.0 (April 2026).
+  A local stdio MCP server wrapping the TorBox API with one key
+  (TORBOX_API_KEY): account and stats, torrents, usenet, and web
+  downloads, plus search through TorBox's official search API.
+- Thin wrapper, no downloads of its own; TorBox's cloud does the
+  fetching, same as James's current connector use. Audit and pin
+  before install, like everything else here.
+
+### Real-Debrid: debrid-client (ADDED to the lineup 2026-11-07)
+
+- No thin standalone Real-Debrid MCP turned up in research
+  (2026-11-07). The route in is github.com/NathanBhanji/debrid-client:
+  a self-hosted debrid download manager (Go, single binary) with an
+  MCP server built in. Providers: TorBox and Real-Debrid (RD via the
+  private API token from the RD control panel; OAuth refresh not
+  supported yet).
+- It is heavier than a wrapper: it fetches through the provider and
+  downloads finished files to local disk itself, with its own HTTP
+  API and CLI. That overlaps torbox-mcp on the TorBox side; the
+  reason to run it is Real-Debrid coverage. Decide at install time
+  whether RD alone justifies the extra moving part, or whether RD
+  stays API-by-skill with Five's existing connector as the pattern.
+- AIOStreams: no MCP exists for it and little for one to do. Search
+  plus firing a stream at the Shield already runs through the skill
+  and the secret URL; Shield control has the adb MCP.
+
 ## Order of work (proposed)
 
 1. REA as MCP in dsh, Node-only scope first; test on an APK and a
@@ -108,4 +136,7 @@ not installed yet (still the ironing-out phase).
    audited; lowest risk of the three).
 3. Navigatorr for torrents and the media stack (chosen 2026-11-07;
    audit, pin, configure against the existing VPN stack).
-4. Only then look at market plugins, one at a time, source first.
+4. torbox-mcp for the TorBox cloud side.
+5. debrid-client for Real-Debrid, if James still wants it after
+   seeing the weight note above.
+6. Only then look at market plugins, one at a time, source first.
