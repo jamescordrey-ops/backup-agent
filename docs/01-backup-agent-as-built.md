@@ -61,12 +61,10 @@ file James filled in.
     OpenAI-shaped endpoint, verified live in the agent 2026-11-07.
     Needs compat supportsStore and supportsDeveloperRole off, or
     Google rejects the request shape.
-13. Groq (free): GPT-OSS 120B and Qwen 3.8 27B, wired right (requests
-    reach Groq; Qwen needed supportsDeveloperRole off) BUT the free
-    tier caps at 7,000-8,000 tokens per minute while this agent's
-    first request runs 13,000-20,000 tokens, so Groq free cannot
-    actually run agent jobs as-is. The seats stay in the picker,
-    labeled with the cap. Unblocks only if Groq Dev Tier raises it.
+13. Groq (free): REMOVED 2026-11-07 at James's word. It was wired
+    right, but the free tier's 7,000-8,000 tokens/minute cap sits
+    below this agent's first request, so it could never run a job.
+    Provider block and GROQ_API_KEY are out of the live config.
 
 OpenRouter gives uncensored hosted models NO tool access (tested
 2026-11-06); the uncensored agent seats are Venice and the local model.
