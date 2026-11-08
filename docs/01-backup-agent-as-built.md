@@ -45,6 +45,29 @@ Prices are per million tokens, in / out, as labeled in the picker.
    free, private, no refusals, full tool use. Needs the PC on with
    Ollama up. Slower and weaker; a fallback, not the lead.
 
+Free and direct-provider seats added 2026-11-07, grouped by provider in
+the picker and in the config. Keys live in /home/altagent/.dsh/.env
+(GROQ_API_KEY, CEREBRAS_API_KEY, GEMINI_API_KEY), placed unread from a
+file James filled in.
+
+10. Cerebras (paid balance, about $11.23 left 2026-11-07): GPT-OSS 120B
+    and Qwen 3.8 27B, direct. Both verified live in the agent
+    2026-11-07. Huge token caps; the long-job pipe.
+11. OpenRouter (free tier): Nemotron 3 Ultra 550B free (verified live
+    in the agent 2026-11-07) and Gemma 4 31B free (wired right, but
+    the shared free pool was rate-limiting it on every test that day;
+    it can stall, as its picker label says).
+12. Google (free tier): Gemini 3.5 Flash-Lite via Google's own
+    OpenAI-shaped endpoint, verified live in the agent 2026-11-07.
+    Needs compat supportsStore and supportsDeveloperRole off, or
+    Google rejects the request shape.
+13. Groq (free): GPT-OSS 120B and Qwen 3.8 27B, wired right (requests
+    reach Groq; Qwen needed supportsDeveloperRole off) BUT the free
+    tier caps at 7,000-8,000 tokens per minute while this agent's
+    first request runs 13,000-20,000 tokens, so Groq free cannot
+    actually run agent jobs as-is. The seats stay in the picker,
+    labeled with the cap. Unblocks only if Groq Dev Tier raises it.
+
 OpenRouter gives uncensored hosted models NO tool access (tested
 2026-11-06); the uncensored agent seats are Venice and the local model.
 Cydonia 24B lives in Open WebUI for chat instead, not in this agent.
