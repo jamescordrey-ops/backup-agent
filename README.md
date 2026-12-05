@@ -1,6 +1,9 @@
 # Backup Agent (dsh) + Self-Hosted Dashboard
 
-Private notes for James's backup agent setup: a second AI agent (DeepSeek's
+![License](https://img.shields.io/github/license/jamescordrey-ops/backup-agent) ![Last commit](https://img.shields.io/github/last-commit/jamescordrey-ops/backup-agent) ![Top language](https://img.shields.io/github/languages/top/jamescordrey-ops/backup-agent) ![Stars](https://img.shields.io/github/stars/jamescordrey-ops/backup-agent)
+
+
+Notes on the backup agent setup: a second AI agent (DeepSeek's
 dsh harness) that can run the house when Five (Muse) is down, plus the plan
 for a dashboard copy that does not depend on Muse to open.
 
