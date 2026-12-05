@@ -19,7 +19,7 @@ Status as of 2026-11-07:
 Hard rules for this repo:
 
 - No secrets, ever. No API keys, no tokens, no passwords, no sign-in URLs.
-  Keys live in the Secure Vault or on the ThinkCentre itself, nowhere else.
+  Keys are managed outside this repo.
 - Anything written here is a plan or a record, not an instruction to a
   future agent. Building still needs James's go-ahead per piece.
 

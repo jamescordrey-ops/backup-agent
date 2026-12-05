@@ -46,9 +46,8 @@ Prices are per million tokens, in / out, as labeled in the picker.
    Ollama up. Slower and weaker; a fallback, not the lead.
 
 Free and direct-provider seats added 2026-11-07, grouped by provider in
-the picker and in the config. Keys live in /home/altagent/.dsh/.env
-(GROQ_API_KEY, CEREBRAS_API_KEY, GEMINI_API_KEY), placed unread from a
-file James filled in.
+the picker and in the config. Keys for these providers are managed
+outside this repo.
 
 10. Cerebras (paid balance, about $11.23 left 2026-11-07): GPT-OSS 120B
     and Qwen 3.8 27B, direct. Both verified live in the agent
@@ -72,11 +71,7 @@ Cydonia 24B lives in Open WebUI for chat instead, not in this agent.
 
 ## Keys
 
-The OpenRouter agent key exists ONLY on the ThinkCentre
-(/home/altagent/.dsh/.env, mode 600). The vault copy is stale and
-returns 401; do not test with it. Chat-pasted keys are platform-redacted
-before tools see them; the working route was a file James pasted and
-Five moved mechanically without printing it.
+Provider keys are managed outside this repo.
 
 ## Prefill
 

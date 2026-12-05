@@ -27,8 +27,8 @@ with neither.
 
 No password on the dashboard, no fiddling: open the page and you are
 in. It stays tailnet-only, like everything else on that box. Service
-passwords are not on the page either (links only); they stay in the
-ThinkCentre credentials file and his password manager.
+passwords are not on the page either (links only); they are managed
+outside this repo.
 
 ## Fallback copy
 
